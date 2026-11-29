@@ -1,0 +1,28 @@
+name: Notify marketplace
+
+# On every push to main, tell EngDawood/dawood-claude-skills to sync this plugin now.
+# Needs the repository secret MARKETPLACE_DISPATCH_TOKEN: a fine-grained personal access token
+# limited to the repository EngDawood/dawood-claude-skills with Contents: Read and write.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger the sync in the marketplace repo
+        env:
+          TOKEN: ${{ secrets.MARKETPLACE_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "MARKETPLACE_DISPATCH_TOKEN is not set; the daily sync will still pick this up." >&2
+            exit 1
+          fi
+          curl --fail-with-body -sS -X POST \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/EngDawood/dawood-claude-skills/dispatches \
+            -d '{"event_type":"sync-self-learning-skills"}'
