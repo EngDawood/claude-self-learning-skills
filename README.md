@@ -24,13 +24,18 @@ writes only what you approve.
 ### Self-learning footer
 
 Every skill that `session-to-skill` creates or updates ends with a short "After each run"
-section. After a task, that skill checks for a real lesson and proposes up to 3 edits to
-itself, applied only after you approve. To add it to a skill you already have, paste
+section. After a task, and again when the user later asks to change the delivered file, that
+skill checks for a real lesson and appends one short entry to a `LESSONS.md` next to its
+`SKILL.md` in its original repository. It uses one file read and one file write through the
+github-mcp tools, so it never clones the repository. It does not edit its own `SKILL.md`, and
+it never puts the user's names or file content in an entry. You fold good entries into the
+skill yourself, or run `session-to-skill` on them. To add the footer to a skill you already
+have, paste
 [`skills/session-to-skill/self-learning-footer.md`](skills/session-to-skill/self-learning-footer.md)
-at the end of its `SKILL.md`.
+at the end of its `SKILL.md` and fill in the "Original location" line.
 
-It runs when the skill's task ends, not when the chat closes. On claude.ai, installed skills
-are read-only, so approved edits come back as an updated skill to re-upload.
+It runs when the skill's task ends, not when the chat closes. Without the github-mcp tools
+(for example on claude.ai), the entry is shown in chat instead.
 
 ## Install
 
